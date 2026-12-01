@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVS. Mobile Detail · Lavado a domicilio en Pilar</title>
+<meta name="description" content="Lavado y detailing de autos a domicilio en Pilar. Reservá tu turno online, sin seña. 20% off de lanzamiento.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NVS. Mobile Detail · Lavado a domicilio en Pilar">
+<meta property="og:description" content="Reservá tu turno online, sin seña. 20% OFF de lanzamiento.">
+<meta property="og:url" content="https://nahunav11.github.io/nvsdetail/">
+<meta property="og:image" content="https://nahunav11.github.io/nvsdetail/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nahunav11.github.io/nvsdetail/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306223d'/%3E%3Cpath d='M16 5c4 5.5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7.5 7-13z' fill='%2336c5f0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lavadero premium con onda — espuma, agua, brillo; confianza.
+   IDEA: la página es un túnel de lavado: entrás, ves el auto lavándose y sacás turno.
+   PICTURE: auto blanco con esponja que frota, espuma que aparece, gotas, charco con ondas, brillo final.
+   COLOUR and TYPE: azul océano #06223d, agua #36c5f0, esponja #ffcf3a; Archivo 900 + Inter.
+   LAYOUT: héroe oscuro corto con la escena; calendario superpuesto arriba de todo; luego pasos, precios, FAQ. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061525);--ink:light-dark(#0b1b2b,#e9f3fb);--mute:light-dark(#4a6074,#9fb6ca);
+--ocean:#06223d;--ocean2:#0b3a63;--aqua:#36c5f0;--sponge:#ffcf3a;
+--card:light-dark(#ffffff,#0c2236);--line:light-dark(#d6e3ec,#1f3d57);--soft:light-dark(#f0f8fc,#0a1c2e);
+--pick:light-dark(#e0f6fd,#0f3c58);--ok:light-dark(#0a8a52,#53dca0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+canvas#bub{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+/* HERO */
+.hero{background:radial-gradient(120% 90% at 70% 10%,var(--ocean2),var(--ocean) 60%);color:#fff;position:relative;overflow:hidden;padding-bottom:150px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{font:900 36px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--aqua)}
+.tag{font:700 11px Inter,sans-serif;letter-spacing:.2em;color:#bfe3f3;border-left:1.5px solid rgba(255,255,255,.3);padding-left:12px}
+.wa-mini{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 15px;min-height:44px}
+.wa-mini svg{width:18px;height:18px}
+.hgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;margin-top:18px}
+.hgrid h1{font-size:clamp(34px,5.6vw,58px);font-weight:900}
+.hgrid h1 span{color:var(--aqua)}
+.hgrid p{color:#cfe6f3;font-size:17px;margin:14px 0 0;max-width:42ch}
+.scene{position:relative;width:100%;aspect-ratio:1400/653;-webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 55%,#000 70%,transparent 100%)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;animation:bob 6s ease-in-out infinite}
+.scene .fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scene::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);mix-blend-mode:soft-light;animation:sweep 6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes sweep{0%,60%{transform:translateX(-120%) skewX(-18deg)}90%,100%{transform:translateX(560%) skewX(-18deg)}}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:120px;overflow:hidden}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%}
+.w1{animation:slide 14s linear infinite}.w2{animation:slide 9s linear infinite reverse}
+
+/* scene animations */
+.sponge{animation:scrub 6s ease-in-out infinite}
+.fm{transform-box:fill-box;transform-origin:center;opacity:0;animation:foam 6s ease-out infinite}
+.shine{animation:shine 6s ease-in-out infinite}
+.drop{animation:fall 1.8s linear infinite}
+.rip{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out infinite}
+.sb{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in infinite}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 6s ease-in-out infinite}
+@keyframes scrub{0%{transform:translate(380px,318px) rotate(-10deg)}18%{transform:translate(530px,282px) rotate(8deg)}30%{transform:translate(660px,196px) rotate(-6deg)}45%{transform:translate(830px,192px) rotate(7deg)}60%{transform:translate(960px,236px) rotate(-6deg)}75%{transform:translate(1060px,272px) rotate(5deg)}100%{transform:translate(380px,318px) rotate(-10deg)}}
+@keyframes foam{0%{opacity:0;transform:scale(.2)}6%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(1.08)}72%{opacity:0;transform:scale(.6) translateY(10px)}100%{opacity:0}}
+@keyframes shine{0%,70%{transform:translateX(-160px) skewX(-22deg)}92%,100%{transform:translateX(720px) skewX(-22deg)}}
+@keyframes fall{0%{transform:translateY(-30px);opacity:0}15%{opacity:.9}100%{transform:translateY(230px);opacity:0}}
+@keyframes ripple{0%{transform:scale(.2);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@keyframes float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-190px) scale(1.15);opacity:0}}
+@keyframes twinkle{0%,74%{transform:scale(0);opacity:0}84%{transform:scale(1) rotate(45deg);opacity:1}96%,100%{transform:scale(0) rotate(90deg);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* BOOKING */
+.book{margin-top:-130px;position:relative;z-index:5;padding-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -30px rgba(3,25,45,.55);padding:clamp(18px,3vw,34px);max-width:820px;margin:0 auto}
+.card h2{font-size:clamp(24px,3.4vw,30px)}
+.stephead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.stephead h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sponge);color:#3a2a00;font:800 14px Archivo,sans-serif;flex:none}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.day{flex:0 0 84px;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 6px;display:grid;gap:2px;justify-items:center;cursor:pointer;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.day .dw{font-size:12px;font-weight:600;color:var(--mute);text-transform:capitalize}
+.day .dn{font:900 28px/1.05 Archivo,sans-serif}
+.day .mo{font-size:12px;color:var(--mute)}
+.day .fr{font-size:12px;font-weight:700;color:var(--ok);white-space:nowrap}
+.day.full{opacity:.5;cursor:not-allowed}.day.full .fr{color:var(--mute)}
+.day[aria-pressed=true]{border-color:var(--aqua);background:var(--pick);box-shadow:0 0 0 3px color-mix(in srgb,var(--aqua) 30%,transparent)}
+.day[aria-pressed=true]::after{content:"";position:absolute;inset:auto -10% -18px -10%;height:30px;background:var(--aqua);opacity:.25;border-radius:50%;animation:slosh 2.6s ease-in-out infinite}
+@keyframes slosh{50%{transform:translateY(-5px) scaleX(1.05)}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.slot{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:700 17px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.slot small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.slot:disabled{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:#04233a}
+.slot[aria-pressed=true] small{color:#04233a}
+.pickline{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.pickline svg{width:22px;height:22px;flex:none}
+button:focus-visible,input:focus,select:focus,textarea:focus,.opt input:focus-visible+span{outline:3px solid var(--aqua);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+label.f .h{font-weight:400;color:var(--mute);font-size:13px}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;min-height:50px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;cursor:pointer;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;min-height:0}
+.opt>span{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;min-height:64px;background:var(--soft)}
+.opt svg{width:46px;height:30px;flex:none}
+.opt b{display:block;font-size:15px}.opt small{color:var(--mute);font-size:13px}
+.opt input:checked+span{border-color:var(--aqua);background:var(--pick)}
+.err{color:#d32f2f;font-size:14px;font-weight:600;margin:0;min-height:1px}
+.go{position:relative;overflow:hidden;width:100%;margin-top:4px;font:800 18px Archivo,sans-serif;background:var(--ocean);color:#fff;border:0;border-radius:14px;min-height:58px;cursor:pointer}
+.go::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:gloss 3.5s ease-in-out infinite}
+@keyframes gloss{60%,100%{left:120%}}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+.done{display:none;text-align:center;gap:14px;justify-items:center}
+.done.on{display:grid}
+.done h2{color:var(--ok)}
+.check{width:96px;height:96px}
+.check circle{stroke-dasharray:290;stroke-dashoffset:290;animation:draw .7s ease-out forwards}
+.check path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .5s .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.summary{background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:0;text-align:left;width:100%}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#1faa59;color:#fff;text-decoration:none;font:800 18px Archivo,sans-serif;border-radius:14px;min-height:58px;width:100%}
+.wa svg{width:22px;height:22px}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;min-height:46px;font:600 15px Inter,sans-serif;cursor:pointer;width:100%}
+
+.total{margin-top:16px;position:sticky;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ocean);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 14px 30px -14px rgba(3,25,45,.6)}
+.total small{display:block;color:#bfe3f3;font-size:13px}
+.total b{font:900 28px/1.1 Archivo,sans-serif;white-space:nowrap;display:inline-block}
+.total b.bump{animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.12);color:var(--sponge)}}
+.total .pay{font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:820px;margin:18px auto 0;padding:0;list-style:none;font-size:14px;font-weight:600;color:var(--mute)}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust svg{width:18px;height:18px;flex:none}
+.care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
+.proc{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:p}
+.proc li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.proc li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pick);color:var(--ink);font:800 16px Archivo,sans-serif}
+.proc b{display:block;font-size:16px}.proc span{color:var(--mute);font-size:15px}
+.brands{background:var(--soft);border-radius:22px;padding:24px;display:grid;gap:14px}
+.brands h3{font-size:20px}
+.blist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bname{background:var(--card);border:1.5px solid var(--line);border-radius:16px;min-height:84px;display:grid;place-items:center;text-align:center;padding:10px;font:900 24px/1 Archivo,sans-serif;letter-spacing:.02em}
+.bname small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:6px}
+.brands p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.care{grid-template-columns:minmax(0,1fr)}}
+.opt-l{font:500 13px Inter,sans-serif;color:var(--mute)}
+.svcs,.exts{display:grid;gap:10px}
+.sv,.ex{position:relative;display:block;cursor:pointer}
+.sv input,.ex input{position:absolute;opacity:0;inset:0;margin:0;min-height:0}
+.sv>span,.ex>span{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--soft);min-height:64px}
+.svt{flex:1;display:grid;gap:2px}
+.svt b{font-size:16px}.svt small{color:var(--mute);font-size:13px}
+.svt em{font-style:normal;justify-self:start;background:var(--sponge);color:#3a2a00;font:800 11px Inter,sans-serif;border-radius:999px;padding:2px 8px;margin-bottom:2px}
+.svp{font:800 18px Archivo,sans-serif;white-space:nowrap}
+.ex .svp{font-size:15px;color:var(--mute)}
+.sv input:checked+span,.ex input:checked+span{border-color:var(--aqua);background:var(--pick)}
+.ex input:checked+span .svp{color:var(--ink)}
+.ex i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;background:var(--card)}
+.ex input:checked+span i{background:var(--aqua);border-color:var(--aqua)}
+.ex input:checked+span i::after{content:"";width:6px;height:11px;border:solid #04233a;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.sv input:focus-visible+span,.ex input:focus-visible+span{outline:3px solid var(--aqua);outline-offset:2px}
+.need{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px;border-radius:14px;background:light-dark(#fff7dc,#2a2410);border:1.5px solid light-dark(#f3dc8a,#5c4c1a);font-size:15px}
+.need svg{width:24px;height:24px;flex:none;color:#d99a00}
+.total .old{display:block;color:#9fc3d8;text-decoration:line-through;font-size:14px;min-height:0}
+.total .old:empty,.total .promo:empty{display:none}
+.total .promo{color:var(--sponge);font-weight:700}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+.pp small{display:block;color:#bfe3f3;font-size:12px}
+.pp b{font:900 clamp(22px,2.6vw,28px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.xh{font-size:22px;margin:34px 0 10px}
+.xtab{display:grid;max-width:820px}
+.xr{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15);align-items:center}
+.xr>span:not(:first-child){text-align:right;font:800 16px Archivo,sans-serif;white-space:nowrap}
+.xr small{display:block;color:#bfe3f3;font-size:13px}
+.xhd{font-size:12px;color:#bfe3f3;padding-bottom:6px}.xhd>span:not(:first-child){font:600 12px Inter,sans-serif}
+@media(max-width:600px){.xr{grid-template-columns:minmax(0,1fr) 78px 78px}.total .pay{display:none}.xr>span:not(:first-child){font-size:14px}}
+.incl{margin-top:12px;border-radius:16px;background:var(--soft);border:1.5px dashed var(--line);padding:16px 18px}
+.incl h4{margin:0;font:800 17px Archivo,sans-serif}
+.id{margin:4px 0 0;color:var(--mute);font-size:14px}
+.ib{margin:12px 0 0;font-weight:700;font-size:14px}
+.il{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.il li{position:relative;padding-left:26px;display:grid;gap:1px}
+.il li::before{content:"";position:absolute;left:2px;top:6px;width:7px;height:12px;border:solid #1faa59;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.il b{font-size:15px}.il span{color:var(--mute);font-size:14px;line-height:1.45}
+.pc .id,.pc .il span{color:#bfe3f3}.pc .il{margin-top:12px}.pc .il li::before{border-color:var(--aqua)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pick);border-color:var(--aqua)}
+.hint{margin:0;font-size:13px;color:var(--mute);background:light-dark(#fff7dc,#2a2410);border-radius:10px;padding:10px 12px}
+div.f{display:grid;gap:8px}
+.pickline.warn{background:light-dark(#fff7dc,#2a2410);color:light-dark(#7a5200,#ffd77a)}
+/* SECTIONS */
+h2.sec{font-size:clamp(28px,4.4vw,42px);font-weight:900}
+.lead{color:var(--mute);margin:10px 0 0;max-width:56ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.steps div{background:var(--soft);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}
+.steps svg{width:64px;height:64px}
+.steps h3{font-size:20px}.steps p{margin:0;color:var(--mute)}
+.prices{background:var(--ocean);color:#fff;position:relative;overflow:hidden}
+.prices .lead{color:#bfe3f3}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px}
+.pc{border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:22px;display:grid;gap:6px;background:rgba(255,255,255,.04)}
+.pc.star{border-color:var(--sponge);background:rgba(255,207,58,.08)}
+.pc h3{font-size:20px}
+.pc .pr{font:900 clamp(30px,4vw,40px)/1 Archivo,sans-serif;white-space:nowrap;margin-top:6px}
+.pc .pr small{font:500 14px Inter,sans-serif;color:#bfe3f3}
+.pc ul{margin:8px 0 0;padding-left:18px;color:#d5ecf7;font-size:15px}
+.pc .bad{justify-self:start;background:var(--sponge);color:#3a2a00;font:800 12px Inter,sans-serif;border-radius:999px;padding:4px 10px}
+details{border-bottom:1px solid var(--line);padding:16px 0;max-width:760px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;color:var(--mute)}
+footer{background:#041829;color:#bfe3f3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.scene{width:calc(100% + 40px);margin:0 -20px}.hgrid p{display:none}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.opts{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{display:none}.hero{padding-bottom:140px}.arrows{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.fm{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="bub" aria-hidden="true"></canvas>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><span class="logo">NVS<i>.</i></span><span class="tag">MOBILE DETAIL</span></div>
+      <a class="wa-mini" href="https://wa.me/5491167545528" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+        11 6754-5528
+      </a>
+    </nav>
+
+    <div class="hgrid">
+      <div>
+        <h1>Tu auto <span>brillando</span> sin salir de tu casa</h1>
+        <p>Lavado y detailing a domicilio en Pilar. Elegí tu turno y vamos a tu casa con todo.</p>
+      </div>
+
+      <div class="scene">
+        <img src="gt3rs.webp" width="1400" height="653" alt="Porsche blanco cubierto de espuma, con esponja y gotas de agua">
+        <svg class="fx" viewBox="0 0 1400 653" aria-hidden="true">
+          <defs>
+            <radialGradient id="bubg" cx=".35" cy=".3" r=".7">
+              <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#bdeffd" stop-opacity=".2"/><stop offset="1" stop-color="#36c5f0" stop-opacity=".5"/>
+            </radialGradient>
+            <g id="drp"><path d="M0 0 Q11 20 11 29 A11 11 0 0 1 -11 29 Q-11 20 0 0Z" fill="#7fdcf7"/></g>
+          </defs>
+          <ellipse class="rip" cx="430" cy="548" rx="90" ry="10" fill="none" stroke="#7fdcf7" stroke-width="3"/>
+          <ellipse class="rip" cx="980" cy="552" rx="110" ry="12" fill="none" stroke="#7fdcf7" stroke-width="3" style="animation-delay:1.2s"/>
+          <path class="spark" d="M1180 300 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10z" fill="#fff"/>
+          <path class="spark" d="M300 330 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#ffcf3a" style="animation-delay:.25s"/>
+          <path class="spark" d="M760 200 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" fill="#fff" style="animation-delay:.45s"/>
+          <g id="drops"></g>
+          <g class="sponge"><g transform="translate(-70,-44)">
+            <rect x="0" y="10" width="140" height="84" rx="22" fill="#e0a400"/>
+            <rect x="0" y="0" width="140" height="80" rx="22" fill="#ffcf3a"/>
+            <circle cx="28" cy="24" r="6" fill="#e6a900"/><circle cx="60" cy="40" r="5" fill="#e6a900"/><circle cx="98" cy="20" r="7" fill="#e6a900"/><circle cx="114" cy="52" r="5" fill="#e6a900"/><circle cx="38" cy="58" r="4.5" fill="#e6a900"/><circle cx="82" cy="60" r="6" fill="#e6a900"/>
+            <circle cx="10" cy="88" r="16" fill="#fff"/><circle cx="38" cy="94" r="13" fill="#f2fbff"/><circle cx="124" cy="90" r="15" fill="#fff"/><circle cx="100" cy="96" r="10" fill="#f2fbff"/>
+          </g></g>
+          <g id="sbub"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z" fill="#36c5f0" opacity=".25"/></svg>
+    <svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 80 Q150 50 300 80 T600 80 T900 80 T1200 80 T1500 80 T1800 80 T2100 80 T2400 80 V120 H0Z" fill="var(--bg)"/></svg>
+  </div>
+</header>
+
+<section class="band book" id="turnos">
+  <div class="wrap">
+    <form class="card" id="f" novalidate>
+      <div id="formBody">
+        <h2>Turnos disponibles</h2>
+
+        <div class="stephead">
+          <h3><span class="num">1</span>Elegí el día</h3>
+          <div class="arrows"><button type="button" id="prev" aria-label="Días anteriores">‹</button><button type="button" id="next" aria-label="Días siguientes">›</button></div>
+        </div>
+        <div class="strip" id="strip" role="group" aria-label="Días"></div>
+
+        <div class="stephead"><h3><span class="num">2</span>Elegí el horario</h3></div>
+        <div class="slots" id="slots" role="group" aria-label="Horarios"></div>
+        <p class="pickline" id="pick">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <span id="pickTxt">Elegí un día y un horario</span>
+        </p>
+
+        <div class="stephead"><h3><span class="num">3</span>Tu vehículo</h3></div>
+        <div class="grid">
+          <div class="opts">
+            <label class="opt"><input type="radio" name="vehiculo" value="Auto" checked><span>
+              <svg viewBox="0 0 46 30" aria-hidden="true"><path d="M3 22v-5q0-3 4-3.5l8-1 6-6h12l6 6 4 1q2 .5 2 3.5v5z" fill="currentColor" opacity=".85"/><circle cx="12" cy="23" r="4" fill="var(--aqua)"/><circle cx="35" cy="23" r="4" fill="var(--aqua)"/></svg>
+              <span><b>Auto</b><small data-pv="Auto"></small></span></span></label>
+            <label class="opt"><input type="radio" name="vehiculo" value="Camioneta / SUV"><span>
+              <svg viewBox="0 0 46 30" aria-hidden="true"><path d="M2 23v-8q0-3 3-3h5l5-7h19l6 7h2q3 0 3 3v8z" fill="currentColor" opacity=".85"/><circle cx="12" cy="24" r="4.5" fill="var(--aqua)"/><circle cx="35" cy="24" r="4.5" fill="var(--aqua)"/></svg>
+              <span><b>Camioneta / SUV</b><small data-pv="Camioneta / SUV"></small></span></span></label>
+          </div>
+        </div>
+        <div class="stephead"><h3><span class="num">4</span>Elegí el servicio</h3></div>
+        <div class="svcs" id="svcs" role="radiogroup" aria-label="Servicio"></div>
+        <div class="incl" id="incl" aria-live="polite"></div>
+        <div class="stephead"><h3><span class="num">5</span>Adicionales <span class="opt-l">opcional</span></h3></div>
+        <div class="exts" id="exts"></div>
+        <p class="need"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M13 9l-2.5 4h3L11 17"/></svg><span><b>Llevamos todo el equipo y los productos.</b> Solo necesitamos una canilla y un enchufe cerca del auto.</span></p>
+
+        <div class="stephead"><h3><span class="num">6</span>Tus datos</h3></div>
+        <div class="grid">
+          <div class="row">
+            <label class="f">Nombre<input id="nombre" autocomplete="name" placeholder="Ej: Martina"></label>
+            <label class="f">Celular (WhatsApp)<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345 6789"></label>
+          </div>
+          <label class="f">Mail<input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@mail.com"></label>
+          <label class="f">Dirección <span class="h">si es barrio cerrado, poné barrio y lote</span><input id="barrio" placeholder="Ej: Las Magnolias 1234, Pilar"></label>
+          <div class="f">
+            <label class="f" for="notas">Estado del auto y comentarios <span class="h">opcional: modelo y color, dónde está la canilla</span></label>
+            <div class="chips" id="chips" role="group" aria-label="Situaciones especiales">
+              <button type="button" class="chip">Pelos de mascota</button><button type="button" class="chip">Tierra o barro impregnado</button><button type="button" class="chip">Mucha arena</button><button type="button" class="chip">Manchas en tapizados</button><button type="button" class="chip">Olor fuerte</button>
+            </div>
+            <textarea id="notas" placeholder="Ej: Gol gris, tiene pelos del perro en el asiento de atrás"></textarea>
+            <p class="hint">Si el auto tiene pelos de mascota, tierra impregnada o mucha suciedad, contanos acá. Lleva más trabajo y puede sumar un adicional, que te confirmamos antes de empezar.</p>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="go" type="submit" id="goBtn">Reservar mi turno</button>
+        </div>
+        <div class="total" id="total" aria-live="polite">
+            <div><small id="totLbl"></small><span class="old" id="totOld"></span><b id="totVal"></b><small class="promo" id="totPromo"></small></div>
+            <span class="pay">Pagás al terminar</span>
+          </div>
+        <p class="fine">Sin seña ni pago por adelantado. Te escribimos el día anterior para confirmar.</p>
+      </div>
+
+      <div class="done" id="done" aria-live="polite">
+        <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#1faa59" stroke-width="6"/><path d="M30 52 L45 66 L72 36" fill="none" stroke="#1faa59" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>¡Último paso!</h2>
+        <p style="margin:0;max-width:44ch">Mandanos la reserva por WhatsApp. El día anterior te escribimos para confirmar el horario y cómo llegar.</p>
+        <pre class="summary" id="sum"></pre>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+          Enviar reserva por WhatsApp
+        </a>
+        <p class="fine" style="margin:0">Si no se abre, escribinos al 11 6754-5528.</p>
+        <div class="row" style="width:100%">
+          <button class="ghost" type="button" id="copy">Copiar resumen</button>
+          <button class="ghost" type="button" id="back">Cambiar turno</button>
+        </div>
+      </div>
+    </form>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin seña</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pagás al terminar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lavado que no raya</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Menzerna, Meguiar's, Vonixx y Toxic Shine</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Si llueve, reprogramamos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="cuidado">
+  <div class="wrap">
+    <h2 class="sec">Cuidamos tu auto como si fuera nuestro</h2>
+    <p class="lead">La mayoría de las rayas finas que ves al sol las deja un mal lavado. Por eso cada paso está pensado para que nada se arrastre sobre la pintura.</p>
+    <div class="care">
+      <ol class="proc">
+        <li><div><b>Espuma activa con hidrolavadora</b><span>Cubrimos el auto de espuma: afloja la tierra y la levanta antes de que lo toquemos.</span></div></li>
+        <li><div><b>Enjuague a presión</b><span>La hidrolavadora se lleva la suciedad suelta sin frotar la pintura.</span></div></li>
+        <li><div><b>Guantes y toallas de microfibra</b><span>Nada de esponjas duras ni trapos. Secado suave, sin presionar.</span></div></li>
+        <li><div><b>Llantas con su propio kit</b><span>Cepillos y productos aparte, para no mezclar la grasa del freno con la pintura.</span></div></li>
+      </ol>
+      <div class="brands">
+        <h3>Productos profesionales</h3>
+        <div class="blist">
+          <div class="bname"><div>MENZERNA<small>Alemania</small></div></div>
+          <div class="bname"><div>MEGUIAR'S<small>Estados Unidos</small></div></div>
+          <div class="bname"><div>VONIXX<small>Brasil</small></div></div>
+          <div class="bname"><div>TOXIC SHINE<small>Argentina</small></div></div>
+        </div>
+        <p>Usamos marcas de detailing profesional, no productos de supermercado. Cuidan la pintura, los plásticos y los cueros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec">Así de fácil</h2>
+    <div class="steps">
+      <div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="56" rx="8" fill="#06223d"/><rect x="21" y="12" width="22" height="30" rx="3" fill="#36c5f0"/><path d="M25 24h14M25 30h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="51" r="3" fill="#fff"/></svg>
+        <h3>Sacás turno acá</h3><p>Elegís día, horario y servicio en un minuto.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48v30H28l-12 10V42H8z" fill="#06223d"/><circle cx="21" cy="27" r="3.5" fill="#ffcf3a"/><circle cx="32" cy="27" r="3.5" fill="#ffcf3a"/><circle cx="43" cy="27" r="3.5" fill="#ffcf3a"/></svg>
+        <h3>Te escribimos el día antes</h3><p>Confirmamos la hora y la dirección para llegar sin vueltas.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="20" width="40" height="26" rx="9" fill="#ffcf3a"/><circle cx="22" cy="28" r="3" fill="#e6a900"/><circle cx="38" cy="34" r="3.5" fill="#e6a900"/><circle cx="14" cy="46" r="7" fill="#bdeffd"/><circle cx="26" cy="49" r="5" fill="#bdeffd"/><circle cx="48" cy="14" r="5" fill="none" stroke="#36c5f0" stroke-width="2.5"/><circle cx="54" cy="6" r="3" fill="none" stroke="#36c5f0" stroke-width="2"/></svg>
+        <h3>Lo dejamos impecable</h3><p>Vamos a tu casa con todo el equipo. Pagás cuando está listo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec">Preguntas frecuentes</h2>
+    <details><summary>¿Tengo que estar en casa?</summary><p>No hace falta, siempre que el auto quede accesible. Si vivís en barrio cerrado, dejás la autorización en la guardia.</p></details>
+    <details><summary>¿El precio puede cambiar?</summary><p>No, el precio es cerrado. La única excepción es un auto con suciedad fuera de lo normal, como pelos de mascota, barro impregnado o manchas en tapizados. En ese caso te avisamos el adicional antes de empezar, y vos decidís.</p></details>
+    <details><summary>¿Qué necesito tener?</summary><p>Solo una canilla y un enchufe cerca del auto. Hidrolavadora, productos y todo el equipo lo llevamos nosotros.</p></details>
+    <details><summary>¿Qué es la lluvia ácida o sarro?</summary><p>Son esas manchas blancas o puntitos que quedan en los vidrios cuando se seca el agua o la lluvia. Son minerales pegados al vidrio y no salen con un lavado común. Las sacamos con un producto específico.</p></details>
+    <details><summary>¿A qué zonas van?</summary><p>Pilar y alrededores. Si no estás seguro, reservá igual y te confirmamos.</p></details>
+    <details><summary>¿Me pueden rayar el auto?</summary><p>No. Prelavamos con espuma activa y enjuagamos con hidrolavadora antes de tocar la pintura, y usamos solo microfibra. Así la suciedad no se arrastra sobre la pintura.</p></details>
+    <details><summary>¿Y si llueve?</summary><p>Reprogramamos sin costo para el próximo turno libre.</p></details>
+    <details><summary>¿Cuánto tarda?</summary><p>Un lavado exterior lleva entre una hora y una hora y media. El detail completo, un poco más.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span><b style="color:#fff;font:900 18px Archivo,sans-serif">NVS<span style="color:#36c5f0">.</span></b> Mobile Detail · Pilar</span>
+    <span>WhatsApp <a href="https://wa.me/5491167545528" target="_blank" rel="noopener">11 6754-5528</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== CONFIGURACIÓN =====
+     Lunes a viernes: turnos después del trabajo.
+     Sábados, domingos y vacaciones: todo el día.
+     OCUPADOS: turnos ya tomados, ej: {"2026-12-22":["10:00"]}
+     PRECIOS: auto / camioneta. PROMO: descuento para turnos hasta esa fecha.  */
+  const WA = "5491167545528";
+  const DIAS = 35;
+  const SEMANA = ["18:00", "19:30"];
+  const LIBRE = ["08:00", "09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "18:30"];
+  const VACACIONES = ["2026-12-21", "2026-12-31"];
+  const OCUPADOS = {};
+  const PROMO = { pct: 20, hasta: "2026-12-31" };
+  const SERVICIOS = [
+    { id: "ess", dur: 1, nombre: "Essential · Exterior", corto: "Lavado exterior completo", p: [43750, 56250],
+      ideal: "Para sacarle la tierra de la semana y dejarlo brillando por fuera.",
+      incl: [["Espuma activa y enjuague a presión", "La espuma afloja la tierra y la hidrolavadora se la lleva sin frotar la pintura."],
+             ["Carrocería, vidrios y llantas", "Lavado con guante de microfibra y vidrios sin marcas."],
+             ["Secado con microfibra", "Secado suave para que no queden gotas ni manchas."]] },
+    { id: "essi", dur: 1, nombre: "Essential · Exterior + Interior", corto: "Exterior más aspirado y limpieza interior", p: [56250, 72500],
+      ideal: "Para el auto de todos los días, que se ensucia por dentro y por fuera.",
+      incl: [["Todo lo del Essential exterior", ""],
+             ["Aspirado de asientos y alfombras", "Sacamos arena, migas y polvo de todo el habitáculo."],
+             ["Tablero, plásticos y vidrios interiores", "Limpieza del tablero, la consola, las puertas y los vidrios por dentro."]] },
+    { id: "sig", dur: 2, nombre: "Signature", corto: "Interior al detalle, llantas y cera", p: [106250, 137500], top: "Recomendado",
+      ideal: "Para dejar el auto impecable, por dentro y por fuera, hasta el último rincón. Ideal una vez por mes.",
+      incl: [["Limpieza exterior completa", "Espuma activa, enjuague a presión, carrocería y vidrios, secado con microfibra."],
+             ["Limpieza minuciosa de interiores", "Aspirado profundo de asientos y alfombras, y limpieza de tablero, consola, puertas y vidrios."],
+             ["Detallado de rincones y terminaciones", "Con pinceles entramos en rejillas de ventilación, botones, costuras y encastres, donde se junta el polvo."],
+             ["Limpieza y detallado de llantas", "La cara exterior de la llanta, rayos y tuercas, con cepillo y producto específico."],
+             ["Tratamiento de neumáticos", "Las cubiertas quedan negras y nutridas, como nuevas."],
+             ["Cera líquida de mantenimiento", "Suma brillo y una capa de protección liviana sobre la pintura."]] },
+    { id: "plus", dur: 3, nombre: "Signature Plus", corto: "Descontaminación y sellado de pintura", p: [162500, 210000], top: "El más completo",
+      ideal: "Para recuperar el brillo y proteger la pintura: si el auto está opaco, áspero al tacto, o lo querés vender.",
+      base: "Todo lo de Signature, más:",
+      incl: [["Descontaminación de pintura", "Sacamos las partículas pegadas a la pintura que el lavado no saca (polvo de freno, resina, contaminación). Queda lisa al tacto."],
+             ["Sellado cerámico de pintura", "Sellador con SiO2 que da brillo profundo y hace que el agua y la tierra resbalen. Protección de hasta 3 meses. Ese día conviene no mojar el auto."],
+             ["Llantas por dentro y por fuera", "Limpieza detallada de la llanta completa, también la cara interna que no se ve y junta más grasa de freno."],
+             ["Descontaminación de llantas", "Eliminamos el polvo de freno incrustado que oscurece las llantas."],
+             ["Protección UV de ópticas", "Protege los faros del sol para que no se pongan opacos ni amarillos."],
+             ["Acondicionamiento de plásticos", "Los plásticos de afuera y de adentro se nutren y recuperan el color."],
+             ["Acondicionamiento premium de interiores", "Un producto específico para cada superficie del interior, con terminación prolija y protegida."],
+             ["Inspección y terminación final", "Revisamos el auto completo y repasamos cada detalle antes de entregártelo."]] }
+  ];
+  const EXTRAS = [
+    { id: "acida", n: "Eliminación de lluvia ácida / sarro", d: "Manchas blancas de agua en los vidrios", p: [27500, 37500] },
+    { id: "hidro", n: "Sellado hidrofóbico de parabrisas", d: "El agua resbala. Incluye espejos", p: [18750, 23750] },
+    { id: "cuero", n: "Limpieza y nutrición de cuero", d: "Butacas, paneles y volante", p: [37500, 52500] },
+    { id: "opt", n: "Pulido de ópticas", d: "Faros opacos o amarillentos", p: [62500, 68750] }
+  ];
+  let priceReady = false;
+  let curDur = 1;
+
+  const $ = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+  /* ---- escena: espuma, gotas, burbujas ---- */
+  const drops = $("drops");
+  [[260,0],[450,.5],[620,1.1],[810,.3],[980,.8],[1150,1.4],[1290,.2],[360,1.3],[900,1.6]].forEach(([x, d]) => {
+    const u = document.createElementNS(NS, "use");
+    u.setAttribute("href", "#drp"); u.setAttribute("x", x); u.setAttribute("y", 10);
+    u.setAttribute("class", "drop"); u.style.animationDelay = d + "s";
+    drops.appendChild(u);
+  });
+  const sbub = $("sbub");
+  [[200,560,20,0],[340,570,13,1.5],[600,556,24,.8],[790,575,15,2.6],[1010,562,22,1.9],[1240,556,17,3.2],[1330,570,12,.4]].forEach(([x,y,r,d]) => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
+    c.setAttribute("fill", "url(#bubg)"); c.setAttribute("stroke", "#bdeffd"); c.setAttribute("stroke-width", "1");
+    c.setAttribute("class", "sb"); c.style.animationDelay = d + "s";
+    sbub.appendChild(c);
+  });
+
+  /* ---- calendario ---- */
+  const days = [];
+  const base = new Date(); base.setHours(0, 0, 0, 0);
+  for (let i = 1; i <= DIAS; i++) {
+    const d = new Date(base); d.setDate(base.getDate() + i);
+    days.push(d);
+  }
+  const horarios = d => {
+    const k = ymd(d), finde = d.getDay() === 0 || d.getDay() === 6;
+    return finde || (k >= VACACIONES[0] && k <= VACACIONES[1]) ? LIBRE : SEMANA;
+  };
+  const taken = d => OCUPADOS[ymd(d)] || [];
+  const starts = d => { const hs = horarios(d), tk = taken(d); return hs.filter((h, i) => i + curDur <= hs.length && hs.slice(i, i + curDur).every(x => !tk.includes(x))); };
+  const free = d => starts(d).length;
+  let selDay = null, selSlot = null;
+
+  const strip = $("strip");
+  function renderStrip() {
+    strip.innerHTML = days.map((d, i) => {
+      const n = free(d);
+      return `<button type="button" class="day${n ? "" : " full"}" data-i="${i}" aria-pressed="${i === selDay}" ${n ? "" : "disabled"}>
+        <span class="dw">${d.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "")}</span>
+        <span class="dn">${d.getDate()}</span>
+        <span class="mo">${d.toLocaleDateString("es-AR", { month: "short" }).replace(".", "")}</span>
+        <span class="fr">${n ? n + (n > 1 ? " libres" : " libre") : "Sin lugar"}</span></button>`;
+    }).join("");
+  }
+  renderStrip();
+
+  function renderSlots() {
+    const d = days[selDay];
+    const ok = starts(d), tk = taken(d);
+    $("slots").innerHTML = horarios(d).map(h => {
+      const t = tk.includes(h), fit = ok.includes(h);
+      return `<button type="button" class="slot" data-h="${h}" aria-pressed="${h === selSlot}" ${fit ? "" : "disabled"}>${h}<small>${t ? "ocupado" : fit ? "libre" : "no alcanza"}</small></button>`;
+    }).join("");
+  }
+  function updatePick() {
+    if (selDay == null) return;
+    const d = days[selDay];
+    const txt = d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    $("pickTxt").textContent = selSlot ? `${txt[0].toUpperCase() + txt.slice(1)} · ${selSlot} hs` : `${txt[0].toUpperCase() + txt.slice(1)} · elegí un horario`;
+  }
+  function chooseDay(i) {
+    selDay = i; selSlot = null;
+    strip.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+    renderSlots(); updatePick(); if (priceReady) updateTotal();
+  }
+  strip.addEventListener("click", e => {
+    const b = e.target.closest(".day"); if (!b || b.disabled) return;
+    chooseDay(+b.dataset.i); burstAt(b, 6);
+  });
+  $("slots").addEventListener("click", e => {
+    const b = e.target.closest(".slot"); if (!b || b.disabled) return;
+    selSlot = b.dataset.h; renderSlots(); updatePick(); $("pick").classList.remove("warn"); burstAt(b, 8);
+  });
+  const firstFree = days.findIndex(d => free(d) > 0);
+  if (firstFree >= 0) chooseDay(firstFree);
+  else { $("slots").innerHTML = ""; $("pickTxt").textContent = "No hay turnos libres por ahora. Escribinos por WhatsApp."; }
+
+  const step = () => strip.clientWidth * .8;
+  $("prev").addEventListener("click", () => strip.scrollBy({ left: -step(), behavior: "smooth" }));
+  $("next").addEventListener("click", () => strip.scrollBy({ left: step(), behavior: "smooth" }));
+  strip.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") strip.scrollBy({ left: step(), behavior: "smooth" });
+    if (e.key === "ArrowLeft") strip.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+
+  /* ---- formulario ---- */
+  const val = id => ($(id).value || "").trim();
+  const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  /* ---- servicios y precio en vivo ---- */
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const money = n => "$" + n.toLocaleString("es-AR");
+  const vi = () => radio("vehiculo") === "Camioneta / SUV" ? 1 : 0;
+  const off = n => Math.round(n * (100 - PROMO.pct) / 10000) * 100;
+  const promoOn = () => selDay != null && ymd(days[selDay]) <= PROMO.hasta;
+  document.querySelectorAll("[data-pv]").forEach(el => { const i = el.dataset.pv === "Auto" ? 0 : 1; el.textContent = "desde " + money(Math.min(...SERVICIOS.map(x => x.p[i]))); });
+
+  function renderSvcs() {
+    const i = vi(), cur = radio("servicio") || "ess";
+    $("svcs").innerHTML = SERVICIOS.map(x => `<label class="sv"><input type="radio" name="servicio" value="${x.id}" ${x.id === cur ? "checked" : ""}><span>
+      <span class="svt">${x.top ? `<em>${esc(x.top)}</em>` : ""}<b>${esc(x.nombre)}</b><small>${esc(x.corto)} · ${["", "1:30 h", "3 h", "4:30 h"][x.dur]}</small></span>
+      <span class="svp">${money(x.p[i])}</span></span></label>`).join("");
+    $("exts").innerHTML = EXTRAS.map(x => `<label class="ex"><input type="checkbox" value="${x.id}" ${document.querySelector(`#exts input[value="${x.id}"]:checked`) ? "checked" : ""}><span>
+      <i aria-hidden="true"></i><span class="svt"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span><span class="svp">+${money(x.p[i])}</span></span></label>`).join("");
+  }
+  const inclHTML = (x, dark) => `${x.base ? `<p class="ib">${esc(x.base)}</p>` : ""}<ul class="il">${x.incl.map(([t, d]) => `<li><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ""}</li>`).join("")}</ul>`;
+  function renderIncl() {
+    const x = SERVICIOS.find(y => y.id === radio("servicio")) || SERVICIOS[0];
+    $("incl").innerHTML = `<h4>Qué incluye ${esc(x.nombre)}</h4><p class="id">${esc(x.ideal)}</p>` + inclHTML(x);
+  }
+  function calc() {
+    const i = vi(), sv = SERVICIOS.find(x => x.id === radio("servicio")) || SERVICIOS[0];
+    const ex = [...document.querySelectorAll("#exts input:checked")].map(c => EXTRAS.find(x => x.id === c.value));
+    const lista = sv.p[i] + ex.reduce((a, x) => a + x.p[i], 0);
+    const promo = promoOn();
+    return { sv, ex, lista, final: promo ? off(lista) : lista, promo };
+  }
+  let lastTot = "";
+  function updateTotal() {
+    const c = calc();
+    $("totLbl").textContent = radio("vehiculo") + " · " + c.sv.nombre + (c.ex.length ? " + " + c.ex.length + (c.ex.length > 1 ? " adicionales" : " adicional") : "");
+    $("totOld").textContent = c.promo ? money(c.lista) : "";
+    $("totPromo").textContent = c.promo ? `-${PROMO.pct}% de lanzamiento` : "";
+    const el = $("totVal"), txt = money(c.final);
+    el.textContent = txt;
+    if (lastTot && lastTot !== txt) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    lastTot = txt;
+    return c;
+  }
+  renderSvcs(); renderIncl();
+  $("f").addEventListener("change", e => {
+    if (e.target.name === "vehiculo") renderSvcs();
+    if (e.target.name === "servicio") { renderIncl(); onDur(); }
+    if (e.target.name === "vehiculo" || e.target.name === "servicio" || e.target.closest("#exts")) updateTotal();
+  });
+  function onDur() {
+    const sv = SERVICIOS.find(x => x.id === radio("servicio")) || SERVICIOS[0];
+    if (sv.dur === curDur) return;
+    curDur = sv.dur;
+    let note = "";
+    if (selDay != null && !free(days[selDay])) {
+      const i = days.findIndex(d => free(d) > 0);
+      note = `${sv.nombre} lleva más tiempo y no entra ese día. `;
+      if (i >= 0) { selDay = i; note += `Te mostramos el ${days[i].toLocaleDateString("es-AR", { weekday: "long", day: "numeric" })}. `; } else selDay = null;
+      selSlot = null;
+    } else if (selSlot && !starts(days[selDay]).includes(selSlot)) {
+      note = `${sv.nombre} lleva más tiempo y no entra a las ${selSlot}. `;
+      selSlot = null;
+    }
+    renderStrip(); if (selDay != null) { renderSlots(); updatePick(); const db = strip.querySelector(`[data-i="${selDay}"]`); if (db) strip.scrollTo({ left: db.offsetLeft - strip.offsetLeft - 4, behavior: "smooth" }); }
+    if (note) { $("pickTxt").textContent = note + "Elegí el horario arriba."; $("pick").classList.add("warn"); }
+    else $("pick").classList.remove("warn");
+  }
+  priceReady = true;
+  updateTotal();
+
+
+  /* chips de estado del auto */
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    const t = b.textContent, ta = $("notas");
+    let parts = ta.value.split(/\s*·\s*/).filter(Boolean).filter(x => x !== t);
+    if (on) parts.unshift(t);
+    ta.value = parts.join(" · ");
+  });
+  let text = "";
+  try {
+    const s = JSON.parse(localStorage.getItem("nvs-datos") || "{}");
+    ["nombre", "tel", "mail", "barrio"].forEach(k => { if (s[k]) $(k).value = s[k]; });
+  } catch (e) {}
+
+  function showErr(msg, el) { $("err").textContent = msg; if (el) el.focus(); }
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    if (selDay == null || !selSlot) return showErr("Elegí un día y un horario arriba.", $("slots").querySelector(".slot:not(:disabled)") || strip);
+    if (!val("nombre")) return showErr("Falta tu nombre.", $("nombre"));
+    if (val("tel").replace(/\D/g, "").length < 8) return showErr("Revisá el celular, parece incompleto.", $("tel"));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("mail"))) return showErr("Revisá el mail.", $("mail"));
+    if (!val("barrio")) return showErr("Falta la dirección.", $("barrio"));
+    $("err").textContent = "";
+
+    const d = days[selDay];
+    const fecha = d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    text = [
+      "Hola NVS.! Quiero reservar un turno:",
+      "",
+      "Turno: " + fecha + ", " + selSlot + " hs",
+      "Vehículo: " + radio("vehiculo"),
+      "Servicio: " + updateTotal().sv.nombre,
+      calc().ex.length ? "Adicionales: " + calc().ex.map(x => x.n).join(", ") : "",
+      "Precio: " + money(calc().final) + (calc().promo ? " (lista " + money(calc().lista) + ", -" + PROMO.pct + "% lanzamiento)" : ""),
+      "Nombre: " + val("nombre"),
+      "Celular: " + val("tel"),
+      "Mail: " + val("mail"),
+      "Dirección: " + val("barrio"),
+      val("notas") ? "Estado / comentarios: " + val("notas") : ""
+    ].filter(Boolean).join("\n");
+    try { localStorage.setItem("nvs-datos", JSON.stringify({ nombre: val("nombre"), tel: val("tel"), mail: val("mail"), barrio: val("barrio") })); } catch (e) {}
+
+    burstAt($("goBtn"), 40);
+    $("sum").textContent = text;
+    $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+    $("formBody").style.display = "none";
+    $("done").classList.add("on");
+    $("f").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("back").addEventListener("click", () => { $("done").classList.remove("on"); $("formBody").style.display = "block"; });
+  $("copy").addEventListener("click", async () => {
+    const b = $("copy");
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copiado"; } catch (e) { b.textContent = "No se pudo copiar"; }
+    setTimeout(() => b.textContent = "Copiar resumen", 1800);
+  });
+
+  /* ---- burbujas de shampoo en toda la página ---- */
+  const cv = $("bub"), cx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1;
+  const bubs = [], parts = [];
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const onResize = () => size();
+  addEventListener("resize", onResize); size();
+
+  function add(x, y, r, vy) { bubs.push({ x, y, r, vy, ph: Math.random() * 6.3, hue: 180 + Math.random() * 120, life: 0 }); }
+  function ambient() { if (bubs.length < (W < 600 ? 9 : 16)) add(Math.random() * W, H + 30, 6 + Math.random() * 18, .35 + Math.random() * .6); }
+  function burstAt(el, n) {
+    if (reduce) return;
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < n; i++) add(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 4 + Math.random() * 12, .8 + Math.random() * 1.6);
+  }
+  function pop(b) {
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; parts.push({ x: b.x + Math.cos(a) * b.r, y: b.y + Math.sin(a) * b.r, vx: Math.cos(a) * 2.2, vy: Math.sin(a) * 2.2, t: 1 }); }
+  }
+  function drawBub(b) {
+    const g = cx.createRadialGradient(b.x - b.r * .35, b.y - b.r * .4, b.r * .1, b.x, b.y, b.r);
+    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(.5, "rgba(120,215,245,.08)"); g.addColorStop(1, `hsla(${b.hue},85%,62%,.28)`);
+    cx.fillStyle = g; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 6.283); cx.fill();
+    cx.strokeStyle = `hsla(${b.hue},80%,60%,.55)`; cx.lineWidth = 1.2; cx.stroke();
+    cx.fillStyle = "rgba(255,255,255,.85)"; cx.beginPath(); cx.ellipse(b.x - b.r * .38, b.y - b.r * .42, b.r * .22, b.r * .12, -.6, 0, 6.283); cx.fill();
+  }
+  let last = 0, running = true;
+  function frame(t) {
+    if (!running) return;
+    if (t - last > 700) { ambient(); last = t; }
+    cx.clearRect(0, 0, W, H);
+    for (let i = bubs.length - 1; i >= 0; i--) {
+      const b = bubs[i]; b.life++; b.ph += .03; b.y -= b.vy; b.x += Math.sin(b.ph) * .5; b.hue += .4;
+      if (b.y < -40) { bubs.splice(i, 1); continue; }
+      if (b.life > 200 && b.y < H * .12 && Math.random() < .02) { pop(b); bubs.splice(i, 1); continue; }
+      drawBub(b);
+    }
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .08; p.t -= .04;
+      if (p.t <= 0) { parts.splice(i, 1); continue; }
+      cx.fillStyle = `rgba(150,225,250,${p.t})`; cx.beginPath(); cx.arc(p.x, p.y, 2, 0, 6.283); cx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) {
+    requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+    document.addEventListener("pointerdown", e => {
+      for (let i = bubs.length - 1; i >= 0; i--) {
+        const b = bubs[i];
+        if (Math.hypot(e.clientX - b.x, e.clientY - b.y) < b.r + 10) { pop(b); bubs.splice(i, 1); return; }
+      }
+      if (e.target.closest("input,textarea,label")) return;
+      for (let i = 0; i < 5; i++) add(e.clientX + (Math.random() - .5) * 30, e.clientY + (Math.random() - .5) * 20, 4 + Math.random() * 10, .9 + Math.random() * 1.2);
+    });
+  }
+}
+</script>
+</body>
+</html>
