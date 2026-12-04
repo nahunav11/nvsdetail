@@ -202,6 +202,18 @@ textarea{min-height:80px;resize:vertical}
 .hint{margin:0;font-size:13px;color:var(--mute);background:light-dark(#fff7dc,#2a2410);border-radius:10px;padding:10px 12px}
 div.f{display:grid;gap:8px}
 .pickline.warn{background:light-dark(#fff7dc,#2a2410);color:light-dark(#7a5200,#ffd77a)}
+.myturn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--pick);border:1.5px solid var(--aqua);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.myturn small{display:block;color:var(--mute);font-size:13px}.myturn b{font-size:16px}
+.mybtns,.dbtns{display:flex;gap:10px;flex-wrap:wrap}
+.dbtns{width:100%}.dbtns .ghost{flex:1}
+.ghost.sm{min-height:44px;width:auto;padding:0 16px}
+.editing{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#fff7dc,#2a2410);font-size:14px}
+.linkbtn{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0;min-height:0}
+.confirm{width:100%;display:grid;gap:10px;background:var(--soft);border-radius:14px;padding:14px}
+.confirm p{margin:0;font-weight:600}
+.danger{background:#d32f2f;color:#fff;border:0;border-radius:12px;min-height:46px;font:700 15px Inter,sans-serif;cursor:pointer;width:100%}
+.done .go{margin-top:6px}
+[hidden]{display:none!important}
 /* SECTIONS */
 h2.sec{font-size:clamp(28px,4.4vw,42px);font-weight:900}
 .lead{color:var(--mute);margin:10px 0 0;max-width:56ch}
@@ -287,7 +299,12 @@ footer a{color:#fff}
   <div class="wrap">
     <form class="card" id="f" novalidate>
       <div id="formBody">
+        <div class="myturn" id="myturn" hidden>
+          <div><small>Tenés un turno reservado</small><b id="myTxt"></b></div>
+          <div class="mybtns"><button type="button" class="ghost sm" id="myEdit">Cambiar</button><button type="button" class="ghost sm" id="myCancel">Cancelar</button></div>
+        </div>
         <h2>Turnos disponibles</h2>
+        <p class="editing" id="editing" hidden>Estás cambiando tu turno. Elegí el nuevo día, horario o servicio y tocá <b>Guardar cambios</b>. <button type="button" class="linkbtn" id="editStop">Dejar como estaba</button></p>
 
         <div class="stephead">
           <h3><span class="num">1</span>Elegí el día</h3>
@@ -316,22 +333,20 @@ footer a{color:#fff}
         <div class="stephead"><h3><span class="num">4</span>Elegí el servicio</h3></div>
         <div class="svcs" id="svcs" role="radiogroup" aria-label="Servicio"></div>
         <div class="incl" id="incl" aria-live="polite"></div>
-        <div class="stephead"><h3><span class="num">5</span>Adicionales <span class="opt-l">opcional</span></h3></div>
-        <div class="exts" id="exts"></div>
+        <div class="exts" id="exts" hidden></div>
         <p class="need"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M13 9l-2.5 4h3L11 17"/></svg><span><b>Llevamos todo el equipo y los productos.</b> Solo necesitamos una canilla y un enchufe cerca del auto.</span></p>
 
-        <div class="stephead"><h3><span class="num">6</span>Tus datos</h3></div>
+        <div class="stephead"><h3><span class="num">5</span>Tus datos</h3></div>
         <div class="grid">
           <div class="row">
             <label class="f">Nombre<input id="nombre" autocomplete="name" placeholder="Ej: Martina"></label>
             <label class="f">Celular (WhatsApp)<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345 6789"></label>
           </div>
-          <label class="f">Mail<input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@mail.com"></label>
           <label class="f">Dirección <span class="h">si es barrio cerrado, poné barrio y lote</span><input id="barrio" placeholder="Ej: Las Magnolias 1234, Pilar"></label>
           <div class="f">
             <label class="f" for="notas">Estado del auto y comentarios <span class="h">opcional: modelo y color, dónde está la canilla</span></label>
             <div class="chips" id="chips" role="group" aria-label="Situaciones especiales">
-              <button type="button" class="chip">Pelos de mascota</button><button type="button" class="chip">Tierra o barro impregnado</button><button type="button" class="chip">Mucha arena</button><button type="button" class="chip">Manchas en tapizados</button><button type="button" class="chip">Olor fuerte</button>
+              <button type="button" class="chip">Pelos de mascota</button><button type="button" class="chip">Tierra o barro impregnado</button><button type="button" class="chip">Mucha arena</button><button type="button" class="chip">Manchas en tapizados</button>
             </div>
             <textarea id="notas" placeholder="Ej: Gol gris, tiene pelos del perro en el asiento de atrás"></textarea>
             <p class="hint">Si el auto tiene pelos de mascota, tierra impregnada o mucha suciedad, contanos acá. Lleva más trabajo y puede sumar un adicional, que te confirmamos antes de empezar.</p>
@@ -347,19 +362,25 @@ footer a{color:#fff}
       </div>
 
       <div class="done" id="done" aria-live="polite">
-        <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#1faa59" stroke-width="6"/><path d="M30 52 L45 66 L72 36" fill="none" stroke="#1faa59" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 id="doneTitle">¡Último paso!</h2>
-        <p id="doneTxt" style="margin:0;max-width:44ch">Mandanos la reserva por WhatsApp. Te escribimos para confirmar el horario y cómo llegar.</p>
+        <svg class="check" id="doneIcon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#1faa59" stroke-width="6"/><path d="M30 52 L45 66 L72 36" fill="none" stroke="#1faa59" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 id="doneTitle">¡Turno reservado!</h2>
+        <p id="doneTxt" style="margin:0;max-width:46ch"></p>
         <pre class="summary" id="sum"></pre>
-        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
-          Enviar reserva por WhatsApp
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+          Enviar la reserva por WhatsApp
         </a>
-        <p class="fine" style="margin:0">Si no se abre, escribinos al 11 6754-5528.</p>
-        <div class="row" style="width:100%">
-          <button class="ghost" type="button" id="copy">Copiar resumen</button>
-          <button class="ghost" type="button" id="back">Cambiar turno</button>
+        <div class="dbtns" id="dBtns">
+          <button class="ghost" type="button" id="dEdit">Cambiar turno</button>
+          <button class="ghost" type="button" id="dCancel">Cancelar turno</button>
         </div>
+        <div class="confirm" id="cfm" hidden>
+          <p>¿Seguro que querés cancelar tu turno?</p>
+          <div class="row" style="width:100%">
+            <button class="ghost" type="button" id="cfmNo">No, mantenerlo</button>
+            <button class="danger" type="button" id="cfmYes">Sí, cancelar</button>
+          </div>
+        </div>
+        <button class="go" type="button" id="dHome">Volver al inicio</button>
       </div>
     </form>
     <ul class="trust">
@@ -457,37 +478,22 @@ footer a{color:#fff}
       incl: [["Espuma activa y enjuague a presión", "La espuma afloja la tierra y la hidrolavadora se la lleva sin frotar la pintura."],
              ["Carrocería, vidrios y llantas", "Lavado con guante de microfibra y vidrios sin marcas."],
              ["Secado con microfibra", "Secado suave para que no queden gotas ni manchas."]] },
-    { id: "essi", dur: 1, nombre: "Essential · Exterior + Interior", corto: "Exterior más aspirado y limpieza interior", p: [56250, 72500],
+    { id: "essi", dur: 1, nombre: "Essential · Exterior + Interior", corto: "Exterior más aspirado y limpieza interior", p: [56250, 72500], top: "Recomendado",
       ideal: "Para el auto de todos los días, que se ensucia por dentro y por fuera.",
       incl: [["Todo lo del Essential exterior", ""],
              ["Aspirado de asientos y alfombras", "Sacamos arena, migas y polvo de todo el habitáculo."],
              ["Tablero, plásticos y vidrios interiores", "Limpieza del tablero, la consola, las puertas y los vidrios por dentro."]] },
-    { id: "sig", dur: 2, nombre: "Signature", corto: "Interior al detalle, llantas y cera", p: [106250, 137500], top: "Recomendado",
-      ideal: "Para dejar el auto impecable, por dentro y por fuera, hasta el último rincón. Ideal una vez por mes.",
+    { id: "sig", dur: 2, nombre: "Signature", corto: "El detailing completo, por dentro y por fuera", p: [162500, 210000], top: "El más completo",
+      ideal: "Para dejar el auto impecable, por dentro y por fuera, hasta el último rincón.",
       incl: [["Limpieza exterior completa", "Espuma activa, enjuague a presión, carrocería y vidrios, secado con microfibra."],
-             ["Limpieza minuciosa de interiores", "Aspirado profundo de asientos y alfombras, y limpieza de tablero, consola, puertas y vidrios."],
+             ["Limpieza interior minuciosa", "Aspirado profundo de asientos y alfombras, y limpieza de tablero, consola, puertas y vidrios."],
              ["Detallado de rincones y terminaciones", "Con pinceles entramos en rejillas de ventilación, botones, costuras y encastres, donde se junta el polvo."],
-             ["Limpieza y detallado de llantas", "La cara exterior de la llanta, rayos y tuercas, con cepillo y producto específico."],
-             ["Tratamiento de neumáticos", "Las cubiertas quedan negras y nutridas, como nuevas."],
-             ["Cera líquida de mantenimiento", "Suma brillo y una capa de protección liviana sobre la pintura."]] },
-    { id: "plus", dur: 3, nombre: "Signature Plus", corto: "Descontaminación y sellado de pintura", p: [162500, 210000], top: "El más completo",
-      ideal: "Para recuperar el brillo y proteger la pintura: si el auto está opaco, áspero al tacto, o lo querés vender.",
-      base: "Todo lo de Signature, más:",
-      incl: [["Descontaminación de pintura", "Sacamos las partículas pegadas a la pintura que el lavado no saca (polvo de freno, resina, contaminación). Queda lisa al tacto."],
-             ["Sellado cerámico de pintura", "Sellador con SiO2 que da brillo profundo y hace que el agua y la tierra resbalen. Protección de hasta 3 meses. Ese día conviene no mojar el auto."],
-             ["Llantas por dentro y por fuera", "Limpieza detallada de la llanta completa, también la cara interna que no se ve y junta más grasa de freno."],
-             ["Descontaminación de llantas", "Eliminamos el polvo de freno incrustado que oscurece las llantas."],
+             ["Limpieza y detallado de llantas", "Llantas, rayos y tuercas, con cepillo y producto específico."],
+             ["Cera líquida", "Suma brillo y una capa de protección sobre la pintura."],
              ["Protección UV de ópticas", "Protege los faros del sol para que no se pongan opacos ni amarillos."],
-             ["Acondicionamiento de plásticos", "Los plásticos de afuera y de adentro se nutren y recuperan el color."],
-             ["Acondicionamiento premium de interiores", "Un producto específico para cada superficie del interior, con terminación prolija y protegida."],
-             ["Inspección y terminación final", "Revisamos el auto completo y repasamos cada detalle antes de entregártelo."]] }
+             ["Acondicionamiento de plásticos", "Los plásticos de afuera y de adentro se nutren y recuperan el color."]] }
   ];
-  const EXTRAS = [
-    { id: "acida", n: "Eliminación de lluvia ácida / sarro", d: "Manchas blancas de agua en los vidrios", p: [27500, 37500] },
-    { id: "hidro", n: "Sellado hidrofóbico de parabrisas", d: "El agua resbala. Incluye espejos", p: [18750, 23750] },
-    { id: "cuero", n: "Limpieza y nutrición de cuero", d: "Butacas, paneles y volante", p: [37500, 52500] },
-    { id: "opt", n: "Pulido de ópticas", d: "Faros opacos o amarillentos", p: [62500, 68750] }
-  ];
+  const EXTRAS = [];
   let priceReady = false;
   let curDur = 1;
 
@@ -693,7 +699,7 @@ footer a{color:#fff}
   let text = "";
   try {
     const s = JSON.parse(localStorage.getItem("nvs-datos") || "{}");
-    ["nombre", "tel", "mail", "barrio"].forEach(k => { if (s[k]) $(k).value = s[k]; });
+    ["nombre", "tel", "barrio"].forEach(k => { if (s[k]) $(k).value = s[k]; });
   } catch (e) {}
 
   function showErr(msg, el) { $("err").textContent = msg; if (el) el.focus(); }
@@ -704,7 +710,6 @@ footer a{color:#fff}
     if (selDay == null || !selSlot) return showErr("Elegí un día y un horario arriba.", $("slots").querySelector(".slot:not(:disabled)") || strip);
     if (!val("nombre")) return showErr("Falta tu nombre.", $("nombre"));
     if (val("tel").replace(/\D/g, "").length < 8) return showErr("Revisá el celular, parece incompleto.", $("tel"));
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("mail"))) return showErr("Revisá el mail.", $("mail"));
     if (!val("barrio")) return showErr("Falta la dirección.", $("barrio"));
     $("err").textContent = "";
 
@@ -720,49 +725,134 @@ footer a{color:#fff}
       "Precio: " + money(calc().final) + (calc().promo ? " (lista " + money(calc().lista) + ", -" + PROMO.pct + "% lanzamiento)" : ""),
       "Nombre: " + val("nombre"),
       "Celular: " + val("tel"),
-      "Mail: " + val("mail"),
       "Dirección: " + val("barrio"),
       val("notas") ? "Estado / comentarios: " + val("notas") : ""
     ].filter(Boolean).join("\n");
-    try { localStorage.setItem("nvs-datos", JSON.stringify({ nombre: val("nombre"), tel: val("tel"), mail: val("mail"), barrio: val("barrio") })); } catch (e) {}
+    try { localStorage.setItem("nvs-datos", JSON.stringify({ nombre: val("nombre"), tel: val("tel"), barrio: val("barrio") })); } catch (e) {}
 
-    let saved = false;
+    const hs = horarios(d), ix = hs.indexOf(selSlot), occ = hs.slice(ix, ix + curDur);
+    const c = calc(), btn = $("goBtn"), wasEdit = !!editing;
+    const turno = { fecha: ymd(d), inicio: selSlot, horas: occ, svId: c.sv.id, servicio: c.sv.nombre, vehiculo: radio("vehiculo"),
+      precio: c.final, nombre: val("nombre"), tel: val("tel"), direccion: val("barrio"), notas: val("notas") };
+    let res = null;
     if (API) {
-      const hs = horarios(d), ix = hs.indexOf(selSlot), occ = hs.slice(ix, ix + curDur);
-      const c = calc(), btn = $("goBtn");
-      sending = true; btn.disabled = true; btn.textContent = "Reservando…";
+      sending = true; btn.disabled = true; btn.textContent = wasEdit ? "Guardando…" : "Reservando…";
       try {
-        const r = await fetch(API, { method: "POST", body: JSON.stringify({
-          fecha: ymd(d), inicio: selSlot, horas: occ, nombre: val("nombre"), tel: val("tel"), mail: val("mail"),
-          direccion: val("barrio"), vehiculo: radio("vehiculo"), servicio: c.sv.nombre,
-          adicionales: c.ex.map(x => x.n).join(", "), precio: c.final, notas: val("notas") }) });
-        const j = await r.json();
-        if (j && j.ok) { saved = true; mergeOcupados({ [ymd(d)]: occ }); }
-        else if (j && j.reason === "ocupado") {
-          mergeOcupados(j.ocupados || { [ymd(d)]: occ }); refreshCalendar();
-          sending = false; btn.disabled = false; btn.textContent = "Reservar mi turno";
-          return showErr("Uy, ese horario se acaba de ocupar. Elegí otro arriba.", strip);
-        }
-      } catch (err) {}
-      sending = false; btn.disabled = false; btn.textContent = "Reservar mi turno";
+        const body = Object.assign({ action: wasEdit ? "edit" : "create" }, turno, wasEdit ? { id: editing.id, token: editing.token } : {});
+        const r = await fetch(API, { method: "POST", body: JSON.stringify(body) });
+        res = await r.json();
+      } catch (err) { res = null; }
+      sending = false; btn.disabled = false; btn.textContent = editing ? "Guardar cambios" : "Reservar mi turno";
+      if (res && res.reason === "ocupado") {
+        mergeOcupados(res.ocupados || { [turno.fecha]: occ }); if (editing) unoccupy(editing.fecha, editing.horas); refreshCalendar();
+        return showErr("Uy, ese horario se acaba de ocupar. Elegí otro arriba.", strip);
+      }
+      if (res && res.reason === "noexiste") { clearMy(); editing = null; setEditUI(); return showErr("No encontramos tu turno anterior. Reservá uno nuevo.", strip); }
     }
-    $("doneTitle").textContent = saved ? "¡Turno reservado!" : "¡Último paso!";
-    $("doneTxt").textContent = saved ? "Tu turno ya quedó guardado. Mandanos también el resumen por WhatsApp así te contactamos para confirmar." : "Mandanos la reserva por WhatsApp. Te escribimos para confirmar el horario y cómo llegar.";
-    if (saved) { renderStrip(); }
-
+    const ok = !!(res && res.ok);
     burstAt($("goBtn"), 40);
-    $("sum").textContent = text;
-    $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
-    $("formBody").style.display = "none";
-    $("done").classList.add("on");
+    $("sum").textContent = text.replace("Hola NVS.! Quiero reservar un turno:\n", "");
+    if (ok) {
+      if (wasEdit) unoccupy(editing.fecha, editing.horas);
+      mergeOcupados({ [turno.fecha]: occ });
+      if (res.id) { turno.id = res.id; turno.token = res.token; saveMy(turno); } else clearMy();
+      editing = null; setEditUI(); renderStrip();
+      showDone(wasEdit ? "¡Turno modificado!" : "¡Turno reservado!", `Te vamos a escribir por WhatsApp al ${turno.tel} para confirmar. No hace falta que hagas nada más.`, !!res.id, false);
+    } else {
+      if (wasEdit) unoccupy(editing.fecha, editing.horas);
+      $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+      showDone("No pudimos guardar tu turno", "Hubo un problema de conexión. Mandanos la reserva por WhatsApp y te la confirmamos nosotros.", false, true);
+    }
+  });
+
+  /* ---- mi turno: ver, cambiar, cancelar ---- */
+  function saveMy(t) { try { localStorage.setItem("nvs-turno", JSON.stringify(t)); } catch (e) {} showMy(); }
+  function clearMy() { try { localStorage.removeItem("nvs-turno"); } catch (e) {} showMy(); }
+  function getMy() {
+    try { const t = JSON.parse(localStorage.getItem("nvs-turno") || "null"); return t && t.id && t.fecha >= ymd(new Date()) ? t : null; } catch (e) { return null; }
+  }
+  function fmtTurno(t) {
+    const [y, m, dd] = t.fecha.split("-").map(Number);
+    const f = new Date(y, m - 1, dd).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    return `${f[0].toUpperCase() + f.slice(1)}, ${t.inicio} hs · ${t.servicio}`;
+  }
+  function showMy() {
+    const t = getMy();
+    $("myturn").hidden = !t || !!editing;
+    if (t) $("myTxt").textContent = fmtTurno(t);
+  }
+  function unoccupy(fecha, horas) {
+    const cur = OCUPADOS[fecha]; if (!cur) return;
+    OCUPADOS[fecha] = cur.filter(h => !horas.includes(h));
+  }
+  let editing = null;
+  function setEditUI() {
+    $("editing").hidden = !editing;
+    $("goBtn").textContent = editing ? "Guardar cambios" : "Reservar mi turno";
+    showMy();
+  }
+  function showForm() {
+    $("done").classList.remove("on"); $("formBody").style.display = "block";
+    $("cfm").hidden = true; $("err").textContent = "";
+  }
+  function showDone(title, txt, canManage, failed) {
+    $("doneTitle").textContent = title; $("doneTxt").textContent = txt;
+    $("doneIcon").style.display = failed ? "none" : "";
+    $("wa").hidden = !failed; $("dBtns").hidden = !canManage; $("cfm").hidden = true;
+    $("sum").hidden = !$("sum").textContent;
+    $("formBody").style.display = "none"; $("done").classList.add("on");
     $("f").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function startEdit() {
+    const t = getMy(); if (!t) return;
+    editing = t;
+    unoccupy(t.fecha, t.horas);
+    const v = document.querySelector(`input[name="vehiculo"][value="${t.vehiculo}"]`); if (v) v.checked = true;
+    renderSvcs();
+    const sv = document.querySelector(`input[name="servicio"][value="${t.svId}"]`); if (sv) sv.checked = true;
+    renderIncl(); curDur = (SERVICIOS.find(x => x.id === t.svId) || SERVICIOS[0]).dur;
+    $("nombre").value = t.nombre || ""; $("tel").value = t.tel || ""; $("barrio").value = t.direccion || ""; $("notas").value = t.notas || "";
+    const i = days.findIndex(d => ymd(d) === t.fecha);
+    renderStrip();
+    if (i >= 0) { chooseDay(i); if (starts(days[i]).includes(t.inicio)) { selSlot = t.inicio; renderSlots(); updatePick(); } }
+    updateTotal(); setEditUI(); showForm();
+    $("turnos").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function stopEdit() {
+    if (!editing) return;
+    mergeOcupados({ [editing.fecha]: editing.horas });
+    editing = null; selSlot = null; setEditUI(); refreshCalendar();
+  }
+  async function doCancel() {
+    const t = getMy(); if (!t) return;
+    const b = $("cfmYes"); b.disabled = true; b.textContent = "Cancelando…";
+    let ok = false;
+    try {
+      const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "cancel", id: t.id, token: t.token }) });
+      const j = await r.json(); ok = !!(j && (j.ok || j.reason === "noexiste"));
+    } catch (e) {}
+    b.disabled = false; b.textContent = "Sí, cancelar";
+    if (!ok) { $("cfm").querySelector("p").textContent = "No pudimos cancelarlo. Probá de nuevo o escribinos al 11 6754-5528."; return; }
+    unoccupy(t.fecha, t.horas); clearMy(); editing = null; setEditUI(); refreshCalendar();
+    $("sum").textContent = "";
+    showDone("Turno cancelado", "Listo, tu turno quedó cancelado. Cuando quieras, podés reservar otro.", false, false);
+  }
+  $("dEdit").addEventListener("click", startEdit);
+  $("myEdit").addEventListener("click", startEdit);
+  $("editStop").addEventListener("click", stopEdit);
+  $("dCancel").addEventListener("click", () => { $("cfm").hidden = false; $("cfm").querySelector("p").textContent = "¿Seguro que querés cancelar tu turno?"; });
+  $("cfmNo").addEventListener("click", () => { $("cfm").hidden = true; });
+  $("cfmYes").addEventListener("click", doCancel);
+  $("myCancel").addEventListener("click", () => {
+    const t = getMy(); if (!t) return;
+    $("sum").textContent = fmtTurno(t);
+    showDone("Tu turno", `Te vamos a escribir por WhatsApp al ${t.tel} para confirmar.`, true, false);
+    $("cfm").hidden = false; $("cfm").querySelector("p").textContent = "¿Seguro que querés cancelar tu turno?";
   });
-  $("back").addEventListener("click", () => { $("done").classList.remove("on"); $("formBody").style.display = "block"; });
-  $("copy").addEventListener("click", async () => {
-    const b = $("copy");
-    try { await navigator.clipboard.writeText(text); b.textContent = "Copiado"; } catch (e) { b.textContent = "No se pudo copiar"; }
-    setTimeout(() => b.textContent = "Copiar resumen", 1800);
+  $("dHome").addEventListener("click", () => {
+    stopEdit(); showForm(); window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  showMy();
 
   /* ---- burbujas de shampoo en toda la página ---- */
   const cv = $("bub"), cx = cv.getContext("2d");
